@@ -184,7 +184,7 @@ const Certifications = () => {
             </div>
           </Carousel>
           
-          <div className="flex justify-center mt-10 reveal">
+          {/* <div className="flex justify-center mt-10 reveal">
             <Link to="/achievements">
               <Button 
                 variant="outline" 
@@ -195,7 +195,7 @@ const Certifications = () => {
                 <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
               </Button>
             </Link>
-          </div>
+          </div> */}
         </div>
         
         {/* Award icon decoration */}
