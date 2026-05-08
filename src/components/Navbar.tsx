@@ -1,7 +1,7 @@
 
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Home, Briefcase, User, Award, BookOpen, PhoneCall, Trophy } from 'lucide-react';
+import { Menu, X, Home, Briefcase, User, Award, BookOpen, PhoneCall, Trophy, Package } from 'lucide-react';
 import { ThemeToggle } from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -22,6 +22,7 @@ const Navbar = ({ activeSection, scrollToSection }: NavbarProps) => {
     { label: 'Home', icon: <Home className="w-4 h-4" />, section: 'home' },
     // { label: 'Projects', icon: <Briefcase className="w-4 h-4" />, section: 'projects' },
     { label: 'About', icon: <User className="w-4 h-4" />, section: 'about' },
+    { label: 'Our Product', icon: <Package className="w-4 h-4" />, section: 'our-products' },
     { label: 'Skills', icon: <BookOpen className="w-4 h-4" />, section: 'skills' },
     // { label: 'Achievements', icon: <Trophy className="w-4 h-4" />, section: 'achievements' },
     { label: 'Certifications', icon: <Award className="w-4 h-4" />, section: 'certifications' },

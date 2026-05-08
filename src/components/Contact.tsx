@@ -36,7 +36,7 @@ const Contact = () => {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const sectionRef = useRef<HTMLDivElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -45,36 +45,36 @@ const Contact = () => {
       message: "",
     },
   });
-  
+
   useEffect(() => {
     const handleReveal = () => {
       const reveals = document.querySelectorAll('.reveal');
-      
+
       reveals.forEach((element) => {
         const windowHeight = window.innerHeight;
         const elementTop = element.getBoundingClientRect().top;
         const elementVisible = 150;
-        
+
         if (elementTop < windowHeight - elementVisible) {
           element.classList.add('active');
         }
       });
     };
-    
+
     window.addEventListener('scroll', handleReveal);
     handleReveal();
-    
+
     return () => window.removeEventListener('scroll', handleReveal);
   }, []);
 
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     setIsSubmitting(true);
-    
+
     try {
       const serviceId = 'service_19ix5rt'; // Updated with your provided service ID
       const templateId = 'template_ucag6bo';
       const publicKey = 'DnchEW_Ops8P1iwue';
-      
+
       const templateParams = {
         from_name: values.name,
         from_email: values.email,
@@ -82,22 +82,22 @@ const Contact = () => {
         to_email: 'kurniawanlutfi925@gmail.com',
         to_name: 'Lutfi Kurniawan',
       };
-      
+
       if (process.env.NODE_ENV === 'production') {
         await emailjs.send(serviceId, templateId, templateParams, publicKey);
       } else {
         console.log("Email would be sent with:", templateParams);
         await new Promise(resolve => setTimeout(resolve, 1500));
       }
-      
+
       form.reset();
-      
+
       setIsSubmitted(true);
       toast({
         title: "Message sent!",
         description: "Thank you for your message. I'll get back to you soon.",
       });
-      
+
       setTimeout(() => {
         setIsSubmitted(false);
       }, 5000);
@@ -114,21 +114,21 @@ const Contact = () => {
   };
 
   const contactInfo = [
-    { 
-      icon: <Mail className="w-5 h-5" />, 
-      label: 'Email', 
+    {
+      icon: <Mail className="w-5 h-5" />,
+      label: 'Email',
       value: 'kurniawanlutfi925@gmail.com',
       link: 'mailto:kurniawanlutfi925@gmail.com'
     },
-    { 
-      icon: <Phone className="w-5 h-5" />, 
-      label: 'Phone', 
+    {
+      icon: <Phone className="w-5 h-5" />,
+      label: 'Phone',
       value: '+62 8983064613',
       link: 'https://wa.me/628983064613'
     },
-    { 
-      icon: <MapPin className="w-5 h-5" />, 
-      label: 'Location', 
+    {
+      icon: <MapPin className="w-5 h-5" />,
+      label: 'Location',
       value: 'Palembang, South Sumatra',
       link: 'https://maps.app.goo.gl/KdgSCV1XLwxeB2V97'
     },
@@ -138,25 +138,31 @@ const Contact = () => {
     <section id="contact" className="py-20 md:py-32 relative overflow-hidden" ref={sectionRef}>
       <div className="absolute top-0 right-20 w-72 h-72 bg-pastel-pink/20 rounded-full filter blur-3xl"></div>
       <div className="absolute bottom-0 left-20 w-80 h-80 bg-pastel-blue/20 rounded-full filter blur-3xl"></div>
-      
+
       <div className="section-container">
         <div className="text-center mb-16 reveal">
           <div className="inline-block mb-4 bg-pastel-peach/40 px-4 py-1.5 rounded-full text-sm font-medium">
             <AnimatedText text="Get In Touch" />
           </div>
-          
+
           <h2 className="text-3xl md:text-5xl font-bold mb-4">
             <AnimatedText text="Let's Work Together" tag="span" />
           </h2>
-          
+
           <p className="max-w-2xl mx-auto text-muted-foreground">
             <AnimatedText
               text="Have a project in mind or just want to say hello? Feel free to reach out and I'll get back to you as soon as possible."
               delay={200}
             />
+          </p><br />
+          <p className="max-w-2xl mx-auto text-muted-foreground">
+            <AnimatedText
+              text="Contact Us: +62 87785649619"
+              delay={200}
+            />
           </p>
         </div>
-        
+
         {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-start">
           <div className="bg-white/50 backdrop-blur-sm p-6 md:p-8 rounded-2xl shadow-xl reveal">
             <Form {...form}>

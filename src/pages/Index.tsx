@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Hero from '@/components/Hero';
 import Projects from '@/components/Projects';
 import About from '@/components/About';
+import OurProducts from '@/components/OurProducts';
 import Skills from '@/components/Skills';
 import Certifications from '@/components/Certifications';
 import Achievements from '@/components/Achievements';
@@ -122,6 +123,7 @@ const Index = () => {
       <Hero />
       {/* <Projects /> */}
       <About />
+      <OurProducts />
       <Skills />
       {/* <Achievements /> */}
       <Certifications />
