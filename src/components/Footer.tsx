@@ -6,10 +6,10 @@ const Footer = () => {
   
   const socialLinks = [
     // { icon: <Github className="w-5 h-5" />, url: 'https://github.com' },
-    { icon: <MessageCircle className="w-5 h-5" />, url: 'https://wa.me/628983064613' },
-    { icon: <Linkedin className="w-5 h-5" />, url: 'https://www.linkedin.com/in/muhammad-lutfi-kurniawan-b38761248/' },
-    { icon: <Instagram className="w-5 h-5" />, url: 'https://www.instagram.com/lulutfii/' },
-    { icon: <ExternalLink className="w-5 h-5" />, url: 'https://www.tiktok.com/@bahashome' },
+    // { icon: <MessageCircle className="w-5 h-5" />, url: 'https://wa.me/628983064613' },
+    // { icon: <Linkedin className="w-5 h-5" />, url: 'https://www.linkedin.com/in/muhammad-lutfi-kurniawan-b38761248/' },
+    // { icon: <Instagram className="w-5 h-5" />, url: 'https://www.instagram.com/lulutfii/' },
+    // { icon: <ExternalLink className="w-5 h-5" />, url: 'https://www.tiktok.com/@bahashome' },
   ];
 
   return (
